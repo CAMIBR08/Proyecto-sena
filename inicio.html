@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>JN Publicidad – Portal de Procesos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg-main: #0B0F19;
+  --bg-sidebar: #111827;
+  --bg-card: #1F2937;
+  --bg-hover: #374151;
+  
+  --primary: #FF3B3B;
+  --primary-hover: #E02424;
+  --primary-light: rgba(255, 59, 59, 0.15);
+  
+  --text-main: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  
+  --border-color: #374151;
+  --success: #10B981;
+  --success-bg: rgba(16, 185, 129, 0.1);
+
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 80px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 300;
+}
+
+.logo-name { 
+  font-weight: 800; 
+  font-size: 24px; 
+  letter-spacing: -0.02em; 
+  color: var(--text-main); 
+}
+.logo-name span { color: var(--primary); }
+.logo-sub { 
+  font-family: var(--font-mono); 
+  font-size: 10px; 
+  color: var(--text-muted); 
+  text-transform: uppercase;
+}
+
+.nav { display:flex; gap:12px; align-items:center; }
+.nbtn {
+  font-family: var(--font-sans); 
+  font-size: 14px; 
+  font-weight: 600;
+  padding: 10px 24px; 
+  border-radius: 12px; 
+  border: 1px solid var(--border-color);
+  background: transparent; 
+  color: var(--text-secondary); 
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.nbtn:hover { background: var(--bg-card); color: var(--text-main); }
+.nbtn.active { 
+  background: var(--primary); 
+  border-color: var(--primary); 
+  color: white; 
+  box-shadow: 0 0 20px rgba(255, 59, 59, 0.3); 
+}
+
+.hero {
+  background: radial-gradient(circle at top right, rgba(255,59,59,0.08), transparent 60%), var(--bg-sidebar);
+  padding: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.hero-title { font-weight: 800; font-size: 42px; letter-spacing: -0.03em; }
+.hero-title em { color: var(--primary); font-style: normal; }
+.hero-tagline { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+
+.main-layout { display: flex; flex: 1; }
+
+.sidebar {
+  width: 300px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  padding-left: 0.5rem;
+}
+
+.sidebar-sub-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.sidebar-sub { display: flex; flex-direction: column; gap: 0.25rem; }
+
+.sidebar-sub-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  padding: 8px;
+  cursor: default;
+}
+
+.sidebar-leaf-list { display: flex; flex-direction: column; gap: 4px; }
+.sidebar-leaf {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 10px 14px 10px 24px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.15s;
+}
+.sidebar-leaf:hover { color: var(--text-main); background: var(--bg-card); }
+.sidebar-leaf.active { color: white; background: var(--primary-light); font-weight: 600; }
+
+.content-area { flex: 1; padding: 2.5rem; display: flex; flex-direction: column; gap: 2rem; }
+
+.intro-card {
+  background: linear-gradient(135deg, var(--bg-card), rgba(31, 41, 55, 0.6));
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.intro-icon { font-size: 44px; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 16px; }
+.intro-card h2 { font-size: 24px; font-weight: 700; }
+.intro-card p { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+
+.mvv-section, .oai-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.mvv-card, .oai-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.mvv-label, .oai-label { font-size: 12px; font-weight: 800; color: var(--primary); letter-spacing: 0.1em; text-transform: uppercase; }
+.mvv-text, .oai-text { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+.mvv-edit, .oai-edit {
+  align-self: flex-start;
+  font-size: 12px; font-weight: 600; padding: 6px 14px;
+  background: var(--bg-hover); border: none; border-radius: 8px;
+  color: var(--text-main); cursor: pointer; transition: 0.2s;
+}
+.mvv-edit:hover, .oai-edit:hover { background: var(--primary); }
+
+.content-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.content-section-header {
+  font-size: 16px; font-weight: 700; color: var(--text-main);
+  padding: 18px 24px; background: rgba(0,0,0,0.15);
+  border-bottom: 1px solid var(--border-color);
+}
+.content-section-body { padding: 1.5rem; }
+
+.proc-table { width: 100%; border-collapse: collapse; }
+.proc-table th { 
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--text-muted); padding: 12px 16px; text-align: left;
+  border-bottom: 2px solid var(--border-color);
+}
+.proc-table td { padding: 16px; border-bottom: 1px solid var(--border-color); font-size: 14px; color: var(--text-secondary); }
+.subsec-row { background: rgba(0,0,0,0.1); font-weight: 700; color: var(--text-main); }
+.doc-name { color: var(--text-main); font-weight: 500; }
+
+.file-status {
+  font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: 6px;
+  background: var(--bg-hover); color: var(--text-muted);
+}
+.file-status.has-file { background: var(--success-bg); color: var(--success); }
+
+.abtn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 8px;
+  border: 1px solid var(--border-color); background: var(--bg-hover); color: var(--text-main);
+  cursor: pointer; transition: 0.15s;
+}
+.abtn.up:hover { background: var(--primary); border-color: var(--primary); }
+.abtn.dl:hover { background: var(--text-main); color: var(--bg-main); }
+.abtn:disabled { opacity: 0.2; cursor: not-allowed; }
+
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); backdrop-filter:blur(4px); z-index:500; align-items:center; justify-content:center; }
+.modal-overlay.open { display:flex; }
+.modal { background:var(--bg-card); border:1px solid var(--border-color); border-radius:24px; padding:2rem; width:500px; max-width:90vw; }
+.modal h2 { font-size:22px; margin-bottom:1.5rem; }
+.field textarea { width:100%; background:var(--bg-main); border:1px solid var(--border-color); color:var(--text-main); padding:14px; border-radius:12px; font-family:var(--font-sans); font-size:14px; resize:vertical; }
+.modal-actions { display:flex; gap:12px; justify-content:flex-end; margin-top:1.5rem; }
+
+.btn { padding:10px 20px; border-radius:10px; border:1px solid var(--border-color); background:transparent; color:var(--text-secondary); cursor:pointer; font-size:13px; font-weight:600; }
+.btn.red { background:var(--primary); border-color:var(--primary); color:white; }
+.btn.red:hover { background:var(--primary-hover); }
+
+.toast { position:fixed; bottom:24px; right:24px; background:var(--success); padding:12px 24px; border-radius:12px; display:none; z-index:9999; font-size:14px; font-weight:600; color:white; box-shadow: 0 10px 30px rgba(16,185,129,0.3); }
+.toast.show { display:block; }
+
+footer {
+  background: var(--bg-sidebar); border-top: 1px solid var(--border-color);
+  padding: 1.5rem 2rem; display: flex; justify-content: space-between; margin-top: auto;
+  font-size: 13px; color: var(--text-muted);
+}
+.footer-brand span { color: var(--primary); font-weight:700; }
+
+input[type="file"] { display:none; }
+.panel { display: none; flex-direction: column; gap: 1.5rem; }
+.panel.active { display: flex; }
+
+@media (max-width: 900px) {
+  .main-layout { flex-direction: column; }
+  .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-color); }
+  .oai-section, .mvv-section { grid-template-columns: 1fr; }
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-name"><span>JN</span> PUBLICIDAD</div>
+    <div class="logo-sub">Portal de Procesos Corporativos</div>
+  </div>
+  <div class="nav">
+    <button class="nbtn active" onclick="switchProcess('vincular')">Vincular</button>
+    <button class="nbtn" onclick="switchProcess('integrar')">Integrar</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="hero-title">Gestión de <em>Procesos</em></div>
+    <div class="hero-tagline">Recursos Humanos & Inducción Organizacional</div>
+  </div>
+</div>
+
+<div class="main-layout">
+  <nav class="sidebar">
+    <div id="process-vincular" class="process-group" style="display:block;">
+      <div class="sidebar-title">Módulo Vincular</div>
+      <div class="sidebar-sub-list">
+        <div class="sidebar-sub">
+          <div class="sidebar-sub-title">Inicio</div>
+          <div class="sidebar-leaf-list">
+            <div class="sidebar-leaf active" onclick="showSection('vincular','inicio','mvv', this)">Misión / Visión / Valores</div>
+            <div class="sidebar-leaf" onclick="showSection('vincular','inicio','induccion', this)">Inducción</div>
+          </div>
+        </div>
+        <div class="sidebar-sub">
+          <div class="sidebar-sub-title">Introducción</div>
+          <div class="sidebar-leaf-list">
+            <div class="sidebar-leaf" onclick="showSection('vincular','intro','oai', this)">Objetivo · Alcance · Importancia</div>
+            <div class="sidebar-leaf" onclick="showSection('vincular','intro','flujograma', this)">Flujograma</div>
+          </div>
+        </div>
+        <div class="sidebar-sub">
+          <div class="sidebar-sub-title">Desarrollo</div>
+          <div class="sidebar-leaf-list">
+            <div class="sidebar-leaf" onclick="showSection('vincular','desarrollo','politicas', this)">Políticas Organizacionales</div>
+            <div class="sidebar-leaf" onclick="showSection('vincular','desarrollo','historial', this)">Historial del Trabajador</div>
+          </div>
+        </div>
+        <div class="sidebar-sub">
+          <div class="sidebar-sub-title">Normatividad</div>
+          <div class="sidebar-leaf-list">
+            <div class="sidebar-leaf" onclick="showSection('vincular','norma','laboral', this)">Normatividad Laboral</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="process-integrar" class="process-group" style="display:none;">
+      <div class="sidebar-title">Módulo Integrar</div>
+      <div class="sidebar-sub-list">
+        <div class="sidebar-sub">
+          <div class="sidebar-sub-title">Inicio</div>
+          <div class="sidebar-leaf-list">
+            <div class="sidebar-leaf" onclick="showSection('integrar','inicio','intro', this)">Introducción</div>
+            <div class="sidebar-leaf" onclick="showSection('integrar','inicio','flujograma', this)">Flujograma</div>
+            <div class="sidebar-leaf" onclick="showSection('integrar','inicio','normatividad', this)">Normatividad</div>
+          </div>
+        </div>
+        <div class="sidebar-sub">
+          <div class="sidebar-sub-title">Desarrollo</div>
+          <div class="sidebar-leaf-list">
+            <div class="sidebar-leaf" onclick="showSection('integrar','desarrollo','general', this)">Plan de Inducción General</div>
+            <div class="sidebar-leaf" onclick="showSection('integrar','desarrollo','especifica', this)">Inducción Específica</div>
+            <div class="sidebar-leaf" onclick="showSection('integrar','desarrollo','anexos', this)">Anexos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="content-area">
+    <!-- VINCULAR PANELS -->
+    <div id="panel-vincular-inicio-mvv" class="panel active">
+      <div class="intro-card">
+        <div class="intro-icon">🏢</div>
+        <div>
+          <h2>Inicio – Misión / Visión / Valores</h2>
+          <p>Identidad y pilares organizacionales estratégicos.</p>
+        </div>
+      </div>
+      <div class="mvv-section">
+        <div class="mvv-card">
+          <div class="mvv-label">MISIÓN</div>
+          <div class="mvv-text" id="txt-mision">Somos una empresa líder en publicidad exterior e interior, reconocida por nuestra experiencia e infraestructura en instalaciones y montajes de alto impacto.</div>
+          <button class="mvv-edit" onclick="openEditModal('mision')">✏ Editar</button>
+        </div>
+        <div class="mvv-card">
+          <div class="mvv-label">VISIÓN</div>
+          <div class="mvv-text" id="txt-vision">Ser reconocidos en el mercado colombiano como la empresa de publicidad más innovadora, confiable y eficiente en la producción e instalación de branding.</div>
+          <button class="mvv-edit" onclick="openEditModal('vision')">✏ Editar</button>
+        </div>
+        <div class="mvv-card">
+          <div class="mvv-label">VALORES</div>
+          <div class="mvv-text" id="txt-valores">• Creatividad permanente.<br>• Compromiso y Calidad.<br>• Excelencia Colectiva.</div>
+          <button class="mvv-edit" onclick="openEditModal('valores')">✏ Editar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-vincular-inicio-induccion" class="panel">
+      <div class="content-section">
+        <div class="content-section-header">LISTA DE CHEQUEO – INDUCCIÓN</div>
+        <div class="content-section-body">
+          <table class="proc-table">
+            <thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+            <tbody>
+              <tr><td>V-01</td><td class="doc-name">Bienvenida e inducción general corporativa</td><td><span id="st-V01" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('V01')">📤 Subir</button> <button class="abtn dl" id="btn-V01" disabled onclick="viewUploadedFile('V01')">👁 Ver</button></td></tr>
+              <tr><td>V-02</td><td class="doc-name">Recorrido por las instalaciones físicas</td><td><span id="st-V02" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('V02')">📤 Subir</button> <button class="abtn dl" id="btn-V02" disabled onclick="viewUploadedFile('V02')">👁 Ver</button></td></tr>
+              <tr><td>V-03</td><td class="doc-name">Presentación ante el equipo inmediato de trabajo</td><td><span id="st-V03" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('V03')">📤 Subir</button> <button class="abtn dl" id="btn-V03" disabled onclick="viewUploadedFile('V03')">👁 Ver</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-vincular-intro-oai" class="panel">
+      <div class="intro-card">
+        <div class="intro-icon">🎯</div>
+        <div>
+          <h2>Introducción – Objetivo · Alcance · Importancia</h2>
+          <p>Fundamentos técnicos del proceso de vinculación laboral.</p>
+        </div>
+      </div>
+      <div class="oai-section">
+        <div class="oai-card">
+          <div class="oai-label">OBJETIVO</div>
+          <div class="oai-text" id="txt-objetivo">Establecer directrices claras para formalizar la relación laboral, garantizando transparencia y legalidad.</div>
+          <button class="oai-edit" onclick="openEditModal('objetivo')">✏ Editar</button>
+        </div>
+        <div class="oai-card">
+          <div class="oai-label">ALCANCE</div>
+          <div class="oai-text" id="txt-alcance">Aplica a todo el personal administrativo, operativo, técnico y de instalación contratado.</div>
+          <button class="oai-edit" onclick="openEditModal('alcance')">✏ Editar</button>
+        </div>
+        <div class="oai-card">
+          <div class="oai-label">IMPORTANCIA</div>
+          <div class="oai-text" id="txt-importancia">Mitiga riesgos legales y asegura la correcta cobertura en seguridad social (ARL, EPS, AFP).</div>
+          <button class="oai-edit" onclick="openEditModal('importancia')">✏ Editar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-vincular-intro-flujograma" class="panel">
+      <div class="content-section">
+        <div class="content-section-header">FLUJOGRAMA Y MATRIZ DETALLADA</div>
+        <div class="content-section-body">
+          <table class="proc-table">
+            <thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+            <tbody>
+              <tr><td>V-04</td><td class="doc-name">Flujograma y matriz detallada de vinculación</td><td><span id="st-V04" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('V04')">📤 Subir</button> <button class="abtn dl" id="btn-V04" disabled onclick="viewUploadedFile('V04')">👁 Ver</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-vincular-desarrollo-politicas" class="panel">
+      <div class="content-section">
+        <div class="content-section-header">POLÍTICAS ORGANIZACIONALES</div>
+        <div class="content-section-body">
+          <table class="proc-table">
+            <thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+            <tbody>
+              <tr><td>V-05</td><td class="doc-name">Políticas organizacionales aplicadas a la contratación</td><td><span id="st-V05" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('V05')">📤 Subir</button> <button class="abtn dl" id="btn-V05" disabled onclick="viewUploadedFile('V05')">👁 Ver</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-vincular-desarrollo-historial" class="panel">
+      <div class="content-section">
+        <div class="content-section-header">APERTURA DEL HISTORIAL DEL TRABAJADOR</div>
+        <div class="content-section-body">
+          <table class="proc-table">
+            <thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+            <tbody>
+              <tr class="subsec-row"><td colspan="4">1. Lista de Chequeo Documental</td></tr>
+              <tr><td>V-06</td><td class="doc-name">Lista de chequeo de documentos de ingreso requeridos</td><td><span id="st-V06" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('V06')">📤 Subir</button> <button class="abtn dl" id="btn-V06" disabled onclick="viewUploadedFile('V06')">👁 Ver</button></td></tr>
+              <tr class="subsec-row"><td colspan="4">2. Manual para la Organización de Carpetas</td></tr>
+              <tr><td>V-07</td><td class="doc-name">Manual corporativo de organización y foliación de carpetas</td><td><span id="st-V07" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('V07')">📤 Subir</button> <button class="abtn dl" id="btn-V07" disabled onclick="viewUploadedFile('V07')">👁 Ver</button></td></tr>
+              <tr class="subsec-row"><td colspan="4">3. Elección del Contrato y Formatos</td></tr>
+              <tr><td>V-08</td><td class="doc-name">Minuta de contrato individual de trabajo (según modalidad)</td><td><span id="st-V08" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('V08')">📤 Subir</button> <button class="abtn dl" id="btn-V08" disabled onclick="viewUploadedFile('V08')">👁 Ver</button></td></tr>
+              <tr class="subsec-row"><td colspan="4">4. Gestión de Afiliaciones (ARL, EPS, AFP, CCF)</td></tr>
+              <tr><td>V-09</td><td class="doc-name">Formatos y comprobantes de radicación de afiliaciones completas</td><td><span id="st-V09" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('V09')">📤 Subir</button> <button class="abtn dl" id="btn-V09" disabled onclick="viewUploadedFile('V09')">👁 Ver</button></td></tr>
+              <tr class="subsec-row"><td colspan="4">5. Gestión de Cuentas y Herramientas Organizacionales</td></tr>
+              <tr><td>V-10</td><td class="doc-name">Apertura de cuenta de nómina (Carta o formato bancario)</td><td><span id="st-V10" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('V10')">📤 Subir</button> <button class="abtn dl" id="btn-V10" disabled onclick="viewUploadedFile('V10')">👁 Ver</button></td></tr>
+              <tr><td>V-11</td><td class="doc-name">Formato para la gestión, toma de fotografía y asignación de carnet</td><td><span id="st-V11" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('V11')">📤 Subir</button> <button class="abtn dl" id="btn-V11" disabled onclick="viewUploadedFile('V11')">👁 Ver</button></td></tr>
+              <tr><td>V-12</td><td class="doc-name">Carta de entrega de dotación y elementos de protección personal</td><td><span id="st-V12" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('V12')">📤 Subir</button> <button class="abtn dl" id="btn-V12" disabled onclick="viewUploadedFile('V12')">👁 Ver</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-vincular-norma-laboral" class="panel">
+      <div class="content-section">
+        <div class="content-section-header">NORMATIVIDAD LABORAL COLOMBIANA</div>
+        <div class="content-section-body">
+          <table class="proc-table">
+            <thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+            <tbody>
+              <tr><td>V-13</td><td class="doc-name">Compendio normativo (Código Sustantivo del Trabajo aplicado)</td><td><span id="st-V13" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('V13')">📤 Subir</button> <button class="abtn dl" id="btn-V13" disabled onclick="viewUploadedFile('V13')">👁 Ver</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTEGRAR PANELS -->
+    <div id="panel-integrar-inicio-intro" class="panel">
+      <div class="content-section">
+        <div class="content-section-header">INTRODUCCIÓN AL PROCESO DE INTEGRACIÓN</div>
+        <div class="content-section-body">
+          <table class="proc-table">
+            <thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+            <tbody>
+              <tr><td>I-01</td><td class="doc-name">Manual introductorio de cultura e integración JN</td><td><span id="st-I01" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('I01')">📤 Subir</button> <button class="abtn dl" id="btn-I01" disabled onclick="viewUploadedFile('I01')">👁 Ver</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-integrar-inicio-flujograma" class="panel">
+      <div class="content-section">
+        <div class="content-section-header">FLUJOGRAMA DE INTEGRACIÓN</div>
+        <div class="content-section-body">
+          <table class="proc-table">
+            <thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+            <tbody>
+              <tr><td>I-02</td><td class="doc-name">Flujograma y secuencia de inducción/entrenamiento</td><td><span id="st-I02" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('I02')">📤 Subir</button> <button class="abtn dl" id="btn-I02" disabled onclick="viewUploadedFile('I02')">👁 Ver</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-integrar-inicio-normatividad" class="panel">
+      <div class="content-section">
+        <div class="content-section-header">NORMATIVIDAD Y REGLAMENTO INTERNO</div>
+        <div class="content-section-body">
+          <table class="proc-table">
+            <thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+            <tbody>
+              <tr><td>I-03</td><td class="doc-name">Reglamento Interno de Trabajo (RIT) e Higiene</td><td><span id="st-I03" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('I03')">📤 Subir</button> <button class="abtn dl" id="btn-I03" disabled onclick="viewUploadedFile('I03')">👁 Ver</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-integrar-desarrollo-general" class="panel">
+      <div class="content-section">
+        <div class="content-section-header">PLAN DE INDUCCIÓN GENERAL</div>
+        <div class="content-section-body">
+          <table class="proc-table">
+            <thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+            <tbody>
+              <tr><td>I-04</td><td class="doc-name">Cronograma general de capacitación institucional</td><td><span id="st-I04" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('I04')">📤 Subir</button> <button class="abtn dl" id="btn-I04" disabled onclick="viewUploadedFile('I04')">👁 Ver</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-integrar-desarrollo-especifica" class="panel">
+      <div class="content-section">
+        <div class="content-section-header">INDUCCIÓN ESPECÍFICA</div>
+        <div class="content-section-body">
+          <table class="proc-table">
+            <thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+            <tbody>
+              <tr><td>I-05</td><td class="doc-name">Manual de funciones y perfil de cargo específico</td><td><span id="st-I05" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('I05')">📤 Subir</button> <button class="abtn dl" id="btn-I05" disabled onclick="viewUploadedFile('I05')">👁 Ver</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-integrar-desarrollo-anexos" class="panel">
+      <div class="content-section">
+        <div class="content-section-header">ANEXOS Y FORMATOS DE EVALUACIÓN</div>
+        <div class="content-section-body">
+          <table class="proc-table">
+            <thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
+            <tbody>
+              <tr><td>I-06</td><td class="doc-name">Formato de evaluación del periodo de inducción</td><td><span id="st-I06" class="file-status">Sin archivo</span></td><td><button class="abtn up" onclick="openFileUploader('I06')">📤 Subir</button> <button class="abtn dl" id="btn-I06" disabled onclick="viewUploadedFile('I06')">👁 Ver</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand"><span>JN</span> PUBLICIDAD</div>
+  <div>© 2026 Sistema de Control de Procesos Internos</div>
+</footer>
+
+<input type="file" id="global-file-picker" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"/>
+<div class="toast" id="toast-notif"><span id="toast-text"></span></div>
+
+<!-- Modal Editor -->
+<div class="modal-overlay" id="modal-editor">
+  <div class="modal">
+    <h2 id="modal-editor-title">Editar Bloque</h2>
+    <div class="field">
+      <textarea id="modal-editor-input" rows="5"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeEditModal()">Cancelar</button>
+      <button class="btn red" onclick="saveEditModal()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Previsualización -->
+<div class="modal-overlay" id="modal-preview" onclick="if(event.target===this)closePreview()">
+  <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:24px;width:90vw;max-width:800px;display:flex;flex-direction:column;overflow:hidden;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:1.5rem;border-bottom:1px solid var(--border-color);">
+      <span id="preview-title" style="font-weight:700;"></span>
+      <button onclick="closePreview()" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;font-size:20px;">×</button>
+    </div>
+    <div id="preview-body" style="padding:2rem;background:var(--bg-main);min-height:250px;"></div>
+  </div>
+</div>
+
+<script>
+const localDatabase = {};
+let activeUploadCode = null;
+let activeTextType = null;
+
+window.onload = function() {
+  restoreSystemState();
+};
+
+function restoreSystemState() {
+  Object.keys(localStorage).forEach(key => {
+    if (key.startsWith('jn_doc_')) {
+      const code = key.replace('jn_doc_', '');
+      try {
+        const fileObj = JSON.parse(localStorage.getItem(key));
+        if (fileObj && fileObj.name) {
+          localDatabase[code] = fileObj;
+          updateTableRowUI(code, fileObj.name);
+        }
+      } catch (e) {}
+    }
+  });
+}
+
+function updateTableRowUI(code, name) {
+  const statusLabel = document.getElementById('st-' + code);
+  const actionButton = document.getElementById('btn-' + code);
+  if (statusLabel) {
+    statusLabel.textContent = name.length > 20 ? name.substring(0, 17) + '…' : name;
+    statusLabel.classList.add('has-file');
+  }
+  if (actionButton) actionButton.disabled = false;
+}
+
+function switchProcess(processName) {
+  document.querySelectorAll('.nav .nbtn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.process-group').forEach(group => group.style.display = 'none');
+  
+  const selectedGroup = document.getElementById('process-' + processName);
+  if (selectedGroup) selectedGroup.style.display = 'block';
+  
+  if (window.event && window.event.target) window.event.target.classList.add('active');
+
+  if (processName === 'vincular') {
+    showSection('vincular', 'inicio', 'mvv', document.querySelector('#process-vincular .sidebar-leaf'));
+  } else {
+    showSection('integrar', 'inicio', 'intro', document.querySelector('#process-integrar .sidebar-leaf'));
+  }
+}
+
+function showSection(process, sub, section, element) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-leaf').forEach(l => l.classList.remove('active'));
+  
+  const targetId = `panel-${process}-${sub}-${section}`;
+  const targetPanel = document.getElementById(targetId);
+  if (targetPanel) targetPanel.classList.add('active');
+  if (element) element.classList.add('active');
+}
+
+function openFileUploader(code) {
+  activeUploadCode = code;
+  document.getElementById('global-file-picker').click();
+}
+
+document.getElementById('global-file-picker').onchange = function(e) {
+  const file = e.target.files[0];
+  if (!file || !activeUploadCode) return;
+  
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    localDatabase[activeUploadCode] = {
+      name: file.name,
+      data: evt.target.result,
+      type: file.type
+    };
+    localStorage.setItem('jn_doc_' + activeUploadCode, JSON.stringify(localDatabase[activeUploadCode]));
+    updateTableRowUI(activeUploadCode, file.name);
+    triggerToast('Archivo guardado exitosamente');
+  };
+  reader.readAsDataURL(file);
+};
+
+function viewUploadedFile(code) {
+  const file = localDatabase[code];
+  if (!file) return;
+  
+  document.getElementById('preview-title').textContent = file.name;
+  const body = document.getElementById('preview-body');
+  body.innerHTML = '';
+  
+  if (file.type.startsWith('image/')) {
+    body.innerHTML = `<img src="${file.data}" style="max-width:100%;height:auto;display:block;margin:0 auto;border-radius:8px;"/>`;
+  } else if (file.type === 'application/pdf') {
+    body.innerHTML = `<iframe src="${file.data}" style="width:100%;height:450px;border:none;"></iframe>`;
+  } else {
+    body.innerHTML = `<div style="text-align:center;padding:2rem;color:var(--text-secondary);">El archivo <strong>${file.name}</strong> está cargado de forma segura en el sistema corporativo.</div>`;
+  }
+  document.getElementById('modal-preview').classList.add('open');
+}
+
+function closePreview() { document.getElementById('modal-preview').classList.remove('open'); }
+
+function openEditModal(type) {
+  activeTextType = type;
+  const textContainer = document.getElementById('txt-' + type);
+  document.getElementById('modal-editor-input').value = textContainer ? textContainer.innerText : '';
+  document.getElementById('modal-editor').classList.add('open');
+}
+
+function closeEditModal() { document.getElementById('modal-editor').classList.remove('open'); }
+
+function saveEditModal() {
+  const inputVal = document.getElementById('modal-editor-input').value;
+  const textContainer = document.getElementById('txt-' + activeTextType);
+  if (textContainer) textContainer.innerText = inputVal;
+  closeEditModal();
+  triggerToast('Sección actualizada');
+}
+
+function triggerToast(message) {
+  const toast = document.getElementById('toast-notif');
+  document.getElementById('toast-text').textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
